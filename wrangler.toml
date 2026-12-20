@@ -1,0 +1,27 @@
+# Only needed if you deploy with the Wrangler CLI (Option B in SETUP.md).
+# Dashboard users (Option A) can ignore this file.
+
+name = "price-watcher"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# Must stay "*/5 * * * *": the code checks each product once an hour and spreads the
+# checks over these 5-minute runs (see CHECK_EVERY_MIN / CRON_EVERY_MIN in src/worker.js).
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Local time for quiet hours (23:00-13:00), the 13:00 daily summary and dates in messages.
+# Change it if you're not in Georgia (names: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+# Note: "wrangler deploy" replaces variables set in the dashboard with the ones listed here.
+[vars]
+TIME_ZONE = "Asia/Tbilisi"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "price-watcher"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put ADMIN_TOKEN
+#   npx wrangler secret put TELEGRAM_BOT_TOKEN
+#   npx wrangler secret put TELEGRAM_CHAT_ID
